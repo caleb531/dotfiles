@@ -17,6 +17,7 @@ install_cask 1password-cli
 install_cask keyboard-maestro
 install_cask flux-app
 install_cask time-out
+install_cask claude-code
 # Install additional apps
 install_cask zoom
 install_cask slack
