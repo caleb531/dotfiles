@@ -171,12 +171,15 @@ def main():
     check_permissions(settings.get("permissions", {}), settings_path)
     check_permissions(previous_owned, ownership_path)
     before = json.loads(json.dumps(settings.get("permissions", {})))
-    # Change only the three permission lists; MCPs, sandbox options, and other
-    # settings remain as they were, and project-local settings aren't opened
+    # Sync the three permission lists without changing unrelated settings or
+    # opening project-local settings
     next_owned = merge_permissions(settings, previous_owned, generated)
+    # Start in Manual mode unless the user has already chosen a starting mode
+    settings["permissions"].setdefault("defaultMode", "manual")
 
     print("Configuring Claude Code...")
     print(f"Link {claude_dir / 'CLAUDE.md'} -> {instructions}")
+    print(f"Starting mode: {settings['permissions']['defaultMode']}")
     for bucket, entries in settings["permissions"].items():
         if bucket not in generated:
             continue
