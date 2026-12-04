@@ -20,8 +20,10 @@ that fully delivers the requested behavior.
   including records in another application, shared records that affect other
   portals, or cross-scope privileges.
 - **Start with what is already in place.** For changes, inspect existing
-  configuration and record relationships before adding code or records. Change
-  only the fields and records the request requires. Consider where a page,
+  configuration and record relationships before adding code or records. Find
+  the existing source for shared values and rules before defining new ones.
+  Reuse that source when it serves the same purpose. Change only the fields
+  and records the request requires. Consider where a page,
   theme, or widget is shared when deciding whether to reuse or clone it.
   Follow explicit user choices and call out any defaults they override.
 - **Verify and report what matters for the task.** Support findings with
@@ -52,15 +54,18 @@ Follow the project's existing naming conventions for additions.
   For example, use Bootstrap's `.panel` class for new panels. If an OOB widget
   uses a different class, give it the same theme-driven background, border,
   and shadow so changing the theme updates both panels.
-- Inspect the rendered markup and compiled CSS to find the ServiceNow or
-  Bootstrap Sass variable that controls the element. Reuse a variable where
-  components are meant to change together. Add one only when a setting needs
-  independent control. Use the portal CSS field for variable assignments and
-  CSS includes for shared selector rules. Organize substantial stylesheets by
-  component.
-- Verify the compiled styles in the target portal. Check affected desktop and
-  mobile layouts, shared components, and relevant states such as loading,
-  keyboard focus, hover, and open menus.
+- Before writing styles, inspect the active theme, portal overrides, and
+  existing components. Check the rendered markup and compiled CSS to see
+  which styles and ServiceNow or Bootstrap Sass variables apply. Reuse
+  variables that serve the same design purpose, including spacing and colors.
+  When a widget needs its own overridable value, define a widget-specific
+  Sass variable with `!default` near the top of its stylesheet. Use the portal
+  CSS field for variable assignments and CSS includes for shared selector
+  rules. Organize substantial stylesheets by component.
+- Review new literal values for an applicable shared variable and verify that
+  the chosen variables resolve as intended in the target portal. Check
+  affected desktop and mobile layouts, shared components, and relevant
+  states such as loading, keyboard focus, hover, and open menus.
 
 ## Referencing records in code
 
