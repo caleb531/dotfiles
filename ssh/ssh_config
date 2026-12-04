@@ -1,5 +1,8 @@
 # SSH Configuration
 
+# Prefer post-quantum key exchange algorithms
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
+
 # These settings apply to all hosts
 Host *
 	IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
