@@ -25,6 +25,9 @@ prefix_rule(pattern=["pnpm", "test"], decision="allow")
 # Allow Svelte+SvelteKit-specific checks
 prefix_rule(pattern=["pnpm", "check"], decision="allow")
 
+# Allow my maze solver to run for my game, Inflection Point
+prefix_rule(pattern=["pnpm", "solve-maze"], decision="allow")
+
 # Allow pnpm to use the shared package store
 prefix_rule(pattern=["pnpm", "--store-dir", "/Users/caleb/Library/pnpm/store/v10"], decision="allow")
 
