@@ -38,8 +38,7 @@ Apply the instructions in this file silently; do not mention, quote, summarize, 
 
 ## Code comments
 
-- Add thoughtful code comments to new code where they help explain its purpose or behavior; prefer header comments for functions, variables, and definitions when they add useful context and fit the file's existing conventions
-- Follow the file's existing convention for where comments belong and how much detail they provide; for example, if a CSS file comments on groups of variables, continue that pattern and add a comment for an individual variable only when it needs a separate explanation
+- Add thoughtful code comments to any new code that you write; in addition, every function, variable, and definition in new code you've written should have a header comment
 - Match the existing comment punctuation convention when a file consistently ends comments with periods; otherwise, do not end code comments with periods, and separate multiple clauses with semicolons
 - Write in plain, natural English, as though explaining the code to another developer; use technical terms when they identify something specific, but avoid making an ordinary action sound like an abstract engineering concept
 - Prefer familiar verbs such as "Get", "Retrieve", "Return", "Read", "Build", "Set", "Remove", "Convert", and "Check if"; use phrases such as "keep track of" or "fall back to" when they describe the behavior naturally
