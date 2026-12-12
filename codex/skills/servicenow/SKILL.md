@@ -56,15 +56,17 @@ Follow the project's existing naming conventions for additions.
   and shadow so changing the theme updates both panels.
 - Before writing styles, inspect the active theme, portal overrides, and
   existing components. Check the rendered markup and compiled CSS to see
-  which styles and ServiceNow or Bootstrap Sass variables apply. Reuse
-  variables that serve the same design purpose, including spacing and colors.
+  which styles and ServiceNow or Bootstrap Sass variables apply. Use shared
+  variables for spacing (e.g. `$sp-*`), colors, typography, and other theme
+  values whenever a variable serves the intended design purpose. Check each
+  value in a shorthand declaration separately. Use a literal only when no
+  shared variable serves that purpose.
   When a widget needs its own overridable value, define a widget-specific
   Sass variable with `!default` near the top of its stylesheet. Use the portal
   CSS field for variable assignments and CSS includes for shared selector
   rules. Organize substantial stylesheets by component.
-- Review new literal values for an applicable shared variable and verify that
-  the chosen variables resolve as intended in the target portal. Check
-  affected desktop and mobile layouts, shared components, and relevant
+- Verify that the chosen variables resolve as intended in the target portal.
+  Check affected desktop and mobile layouts, shared components, and relevant
   states such as loading, keyboard focus, hover, and open menus.
 
 ## Referencing records in code
