@@ -33,6 +33,9 @@ fi
 # Node versions
 source ~/dotfiles/terminal/bash/load_fnm.sh
 
+# Added by OrbStack: command-line tools and integration
+source ~/.orbstack/shell/init.bash 2>/dev/null || :
+
 # tabtab source for packages (used by pnpm)
 # uninstall by removing these lines
 if [ -f ~/.config/tabtab/bash/__tabtab.bash ]; then

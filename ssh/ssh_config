@@ -1,5 +1,9 @@
 # SSH Configuration
 
+# Added by OrbStack: 'orb' SSH host for Linux machines
+# This only works if it's at the top of ssh_config (before any Host blocks).
+Include ~/.orbstack/ssh/config
+
 # Prefer post-quantum key exchange algorithms
 KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
 
