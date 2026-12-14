@@ -18,6 +18,12 @@ Apply the instructions in this file silently; do not mention, quote, summarize, 
 - Do not use any other browser interaction tool unless I explicitly name that tool and request its use
 - If Chrome DevTools MCP is requested but unavailable or cannot perform the requested action, stop the browser work and explain the issue; do not attempt another browser interaction tool
 
+### Chrome DevTools MCP
+
+- When the relevant part of a page is known, use `take_snapshot` with a `selector` for that region. If the whole tree is needed, save it with `filePath` and read the relevant sections. Use an action's returned snapshot if it already shows the state you need
+- In `evaluate_script`, return the fields and excerpts needed for the current check, along with counts or IDs that let you follow up. If you need a full record, stylesheet, or response body, keep the raw result available and print only the relevant excerpts. Apply the same approach across tabs
+- Reuse a confirmed `pageId`. Refresh `list_pages` when the target is ambiguous, a tab may have opened or closed, or the known ID stops working
+
 ## Critical thinking
 
 - Establish the root cause before proposing a fix; trace the observed behavior through the relevant code, data, configuration, and environment rather than stopping at the first plausible explanation
