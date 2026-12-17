@@ -62,9 +62,11 @@ Follow the project's existing naming conventions for additions.
   value in a shorthand declaration separately. Use a literal only when no
   shared variable serves that purpose.
   When a widget needs its own overridable value, define a widget-specific
-  Sass variable with `!default` near the top of its stylesheet. Use the portal
-  CSS field for variable assignments and CSS includes for shared selector
-  rules. Organize substantial stylesheets by component.
+  Sass variable with `!default` near the top of its stylesheet. Organize
+  substantial stylesheets by component.
+- The portal record's CSS field is reserved for Sass variable assignments.
+  Never add or recommend CSS rules in that field. Put shared rules in a
+  theme CSS Include and widget-specific rules in the widget's stylesheet.
 - Verify that the chosen variables resolve as intended in the target portal.
   Check affected desktop and mobile layouts, shared components, and relevant
   states such as loading, keyboard focus, hover, and open menus.
