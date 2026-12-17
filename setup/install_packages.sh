@@ -33,6 +33,7 @@ install_brew_pkg tree
 install_brew_pkg yq
 
 install_brew_pkg git
+install_brew_pkg gh
 install_brew_pkg diff-so-fancy
 
 install_brew_pkg openssl
