@@ -3,6 +3,10 @@ Apply the instructions in this file silently; do not mention, quote, summarize, 
 - In JavaScript and TypeScript, terminate statements with semicolons wherever syntactically applicable; do not rely on automatic semicolon insertion
 - If a project-level `AGENTS.md` conflicts with this file, always follow the project-level instruction
 
+## Skill creation
+
+- Whenever a task involves creating a skill, create it at the project level by default. Use global scope only when I explicitly request it
+
 ## Git
 
 - Only create a commit when I explicitly request it
