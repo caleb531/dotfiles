@@ -1,9 +1,13 @@
 # .gitconfig
 # Caleb Evans
 
-# Store user credentials in macOS Keychain
-[credential]
-	helper = osxkeychain
+# Let the GitHub CLI manage user credentials
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
 
 # Core configuration
 [core]
