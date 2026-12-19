@@ -10,6 +10,7 @@ Apply the instructions in this file silently; do not mention, quote, summarize, 
 ## Git
 
 - Only create a commit when I explicitly request it
+- Do not attribute co-authorship to agents in commit messages, including through `Co-authored-by` trailers
 - Aim to keep the commit subject (the first line) within 50 characters; this is a guideline, not a hard limit, so allow a slightly longer subject when it makes the change clearer
 - When a commit needs a body, separate it from the subject with a blank line and wrap each body line at a maximum of 72 characters
 - Apply the same plain, natural grammar and diction used for code comments to commit messages; use familiar words, include articles and connecting words, and avoid inflated language or compressed labels
