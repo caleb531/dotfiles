@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Share Codex instructions and command permissions with Claude Code"""
+"""Share Codex instructions, skills, and command permissions with Claude Code"""
 
 import argparse
 import ast
@@ -147,6 +147,25 @@ def write_json(path, value):
             temporary.unlink()
 
 
+# Link repository skills alongside independently installed Claude skills
+def link_skills(source, destination, dry_run):
+    if not dry_run:
+        destination.mkdir(parents=True, exist_ok=True)
+    for skill in sorted(source.iterdir()):
+        if not skill.is_dir():
+            continue
+        # The destination for this skill; preserve anything already using it
+        link = destination / skill.name
+        if link.resolve() == skill.resolve():
+            continue
+        if link.exists() or link.is_symlink():
+            print(f"Skip skill {skill.name}: {link} already exists")
+            continue
+        print(f"Link {link} -> {skill}")
+        if not dry_run:
+            link.symlink_to(skill, target_is_directory=True)
+
+
 # Keep generated settings and ownership records outside the dotfiles repository
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -158,9 +177,13 @@ def main():
     repo_dir = Path(__file__).resolve().parent.parent
     claude_dir = Path.home() / ".claude"
     instructions = repo_dir / "codex" / "AGENTS.md"
+    # Share the same skill sources that the Codex setup script uses
+    skills_dir = repo_dir / "codex" / "skills"
     paths = sorted((repo_dir / "codex" / "rules").glob("*.rules"))
     if not instructions.is_file() or not paths:
         raise ValueError("Codex instructions and rule files must exist")
+    if not skills_dir.is_dir():
+        raise ValueError("The Codex skills directory must exist")
 
     # Parse and validate everything before creating links or writing settings
     generated = convert_rules(paths)
@@ -189,6 +212,8 @@ def main():
         for entry in entries:
             if entry not in before.get(bucket, []):
                 print(f"  Add {bucket}: {entry}")
+
+    link_skills(skills_dir, claude_dir / "skills", arguments.dry_run)
 
     if arguments.dry_run:
         return
