@@ -184,6 +184,7 @@
     "spotlight-exclusions.txt": "ignore",
     "*.peggy": "pegjs",
     "yarn.lock": "yaml",
+    "actions.lock": "yaml",
     ".webextrc": "json",
     "config": "properties",
     "*.share": "json",
